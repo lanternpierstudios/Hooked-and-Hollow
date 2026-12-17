@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hooked &amp; Hollow | Lantern Pier Studios</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- Title screen -->
+  <section id="title-screen">
+    <p class="studio">Lantern Pier Studios presents</p>
+    <h1>Hooked <span>&amp;</span> Hollow</h1>
+    <p class="tagline">Cast your line. Fill the log. Mind the dark water.</p>
+    <div class="menu">
+      <button id="btn-play" class="primary">Play</button>
+      <button data-open="account">Account</button>
+      <button data-open="index">Fish Index</button>
+      <button data-open="help">How to Play</button>
+      <button data-open="contact">Contact</button>
+    </div>
+    <p id="title-user" class="small"></p>
+    <p class="small">&copy; 2026 Lantern Pier Studios</p>
+  </section>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <div class="top-bar">
+      <div class="stats">
+        <span id="hud-coins"></span>
+        <span id="hud-clock"></span>
+        <span id="hud-luck"></span>
+        <span id="hud-gear"></span>
+      </div>
+      <nav>
+        <button data-open="index">Fish Index</button>
+        <button data-open="shop">Shop</button>
+        <button data-open="account">Account</button>
+        <button id="btn-menu">Menu</button>
+      </nav>
+    </div>
+
+    <div id="event-banner" class="hidden">&#10024; Glowing Waters! Rare fish are stirring &#10024;</div>
+    <div id="bite-alert" class="hidden">!</div>
+
+    <div id="reel-panel" class="hidden">
+      <label>Catch</label>
+      <div class="bar"><div id="progress-fill"></div></div>
+      <label>Line tension</label>
+      <div class="bar"><div id="tension-fill"></div></div>
+      <p id="surge-text" class="small"></p>
+    </div>
+
+    <div id="bottom">
+      <p id="message"></p>
+      <div id="power-bar" class="bar hidden"><div id="power-fill"></div></div>
+      <button id="action-btn" class="primary">Hold to Cast</button>
+    </div>
+  </div>
+
+  <!-- Catch popup -->
+  <div id="catch-card" class="hidden">
+    <div id="catch-content"></div>
+    <button id="btn-continue" class="primary">Keep Fishing</button>
+  </div>
+
+  <!-- Shared window for index, shop, account, help and contact -->
+  <div id="modal" class="hidden">
+    <div class="window">
+      <header>
+        <h2 id="modal-title"></h2>
+        <button id="modal-close" aria-label="Close">&times;</button>
+      </header>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

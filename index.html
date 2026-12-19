@@ -4,25 +4,82 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hooked &amp; Hollow | Lantern Pier Studios</title>
+  <meta name="description" content="Hooked &amp; Hollow is a cozy 3D fishing game by Lantern Pier Studios.">
+  <link rel="icon" id="favicon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Logo artwork (drawn once, reused on the title screen and as the browser icon) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs id="logo-defs">
+      <radialGradient id="lg-bg" cx="50%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#2b5a86"/><stop offset="1" stop-color="#08131f"/>
+      </radialGradient>
+      <linearGradient id="lg-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe9a6"/><stop offset="1" stop-color="#e0922a"/>
+      </linearGradient>
+      <radialGradient id="lg-glow">
+        <stop offset="0" stop-color="#fff3b8" stop-opacity="0.95"/>
+        <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="lg-water" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2e8fb5"/><stop offset="1" stop-color="#0d3e5c"/>
+      </linearGradient>
+      <linearGradient id="lg-lamp" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff0a8"/><stop offset="1" stop-color="#ff9d2e"/>
+      </linearGradient>
+      <clipPath id="lg-clip"><circle cx="100" cy="100" r="92"/></clipPath>
+    </defs>
+    <symbol id="logo-mark" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="96" fill="url(#lg-bg)" stroke="url(#lg-gold)" stroke-width="5"/>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="#ffe9a6" stroke-opacity="0.3" stroke-width="1.5"/>
+      <g clip-path="url(#lg-clip)">
+        <g fill="#f4f1de">
+          <circle cx="40" cy="42" r="1.6"/><circle cx="68" cy="26" r="1.2"/><circle cx="24" cy="78" r="1.2"/>
+          <circle cx="112" cy="40" r="1.4"/><circle cx="82" cy="62" r="1"/><circle cx="56" cy="58" r="1.3"/>
+        </g>
+        <circle cx="146" cy="54" r="19" fill="#f4f1de"/>
+        <circle cx="140" cy="49" r="3.5" fill="#d9d5bd"/><circle cx="152" cy="61" r="2.5" fill="#d9d5bd"/>
+        <path d="M0 142 Q25 130 50 142 T100 142 T150 142 T200 142 V200 H0Z" fill="url(#lg-water)"/>
+        <path d="M0 142 Q25 130 50 142 T100 142 T150 142 T200 142" fill="none" stroke="#8fd3e8" stroke-width="2.5" opacity="0.8"/>
+        <path d="M0 162 Q25 152 50 162 T100 162 T150 162 T200 162" fill="none" stroke="#8fd3e8" stroke-width="1.5" opacity="0.45"/>
+      </g>
+      <!-- lantern hanging from the line -->
+      <circle cx="72" cy="126" r="27" fill="url(#lg-glow)"/>
+      <path d="M96 94 Q84 96 72 108" fill="none" stroke="#f4f1de" stroke-width="1.8"/>
+      <path d="M66 112 L72 104 L78 112Z" fill="#3a2a1c"/>
+      <rect x="63" y="112" width="18" height="24" rx="4" fill="url(#lg-lamp)" stroke="#3a2a1c" stroke-width="2.5"/>
+      <path d="M63 136 H81" stroke="#3a2a1c" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M72 116 V132" stroke="#3a2a1c" stroke-opacity="0.35" stroke-width="1.5"/>
+      <!-- hook -->
+      <circle cx="96" cy="31" r="6" fill="none" stroke="#f4f1de" stroke-width="4"/>
+      <path d="M96 37 V110 C96 152 46 160 45 120" fill="none" stroke="#f4f1de" stroke-width="8" stroke-linecap="round"/>
+      <path d="M45 122 L56 111" fill="none" stroke="#f4f1de" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
   <canvas id="game"></canvas>
 
   <!-- Title screen -->
   <section id="title-screen">
+    <svg class="logo-mark" viewBox="0 0 200 200" role="img" aria-label="Hooked &amp; Hollow logo"><use href="#logo-mark"/></svg>
     <p class="studio">Lantern Pier Studios presents</p>
     <h1>Hooked <span>&amp;</span> Hollow</h1>
     <p class="tagline">Cast your line. Fill the log. Mind the dark water.</p>
+    <p id="title-chip" class="event-chip hidden">&#127876; Christmas Event is live!</p>
     <div class="menu">
-      <button id="btn-play" class="primary">Play</button>
-      <button data-open="account">Account</button>
+      <button id="btn-play" class="primary wide">Play</button>
       <button data-open="index">Fish Index</button>
+      <button data-open="rarity">Rarity Tiers</button>
+      <button data-open="bounty">Bounties</button>
+      <button data-open="event">Christmas Event</button>
+      <button data-open="account">Account</button>
+      <button data-open="settings">Settings</button>
       <button data-open="help">How to Play</button>
-      <button data-open="contact">Contact</button>
+      <button data-open="contact" class="wide">Contact</button>
     </div>
     <p id="title-user" class="small"></p>
-    <p class="small">&copy; 2026 Lantern Pier Studios</p>
+    <p class="small">&copy; 2026 Lantern Pier Studios &middot; v1.1</p>
   </section>
 
   <!-- In-game HUD -->
@@ -36,13 +93,18 @@
       </div>
       <nav>
         <button data-open="index">Fish Index</button>
+        <button data-open="rarity">Rarity</button>
         <button data-open="shop">Shop</button>
+        <button id="btn-bounty" data-open="bounty">Bounties</button>
+        <button id="btn-event" data-open="event" class="hidden">&#127876; Event</button>
+        <button data-open="settings" aria-label="Settings">&#9881; Settings</button>
         <button data-open="account">Account</button>
         <button id="btn-menu">Menu</button>
       </nav>
     </div>
 
     <div id="event-banner" class="hidden">&#10024; Glowing Waters! Rare fish are stirring &#10024;</div>
+    <div id="toast" class="hidden"></div>
     <div id="bite-alert" class="hidden">!</div>
 
     <div id="reel-panel" class="hidden">
@@ -66,9 +128,9 @@
     <button id="btn-continue" class="primary">Keep Fishing</button>
   </div>
 
-  <!-- Shared window for index, shop, account, help and contact -->
+  <!-- Shared window for index, shop, account, settings, rarity tiers, bounties, event, help and contact -->
   <div id="modal" class="hidden">
-    <div class="window">
+    <div class="window" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <header>
         <h2 id="modal-title"></h2>
         <button id="modal-close" aria-label="Close">&times;</button>
